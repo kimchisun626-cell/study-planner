@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#111310">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="STUDY.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+  <title>STUDY. — Personal Planner</title>
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <div><div class="logo">STUDY.</div><div class="eyebrow">PERSONAL PLANNER</div></div>
+      <div class="date-wrap"><label for="day">DATE</label><input id="day" type="date"></div>
+    </header>
+
+    <section class="intro">
+      <div><p class="eyebrow">YOUR STUDY SPACE</p><h1>学習ダッシュボード</h1><p class="muted">計画を立てて、実行する。</p></div>
+    </section>
+
+    <section class="stats">
+      <article class="stat"><span>予定時間</span><strong id="planned">0h 00m</strong></article>
+      <article class="stat"><span>達成時間</span><strong id="completedTime">0h 00m</strong></article>
+    </section>
+
+    <section class="progress-card">
+      <div class="progress-head"><span>DAILY ACHIEVEMENT</span><strong id="percent">0%</strong></div>
+      <div class="bar"><div id="barFill"></div></div>
+      <div class="progress-foot"><span id="count">0 / 0 完了</span><span id="remaining">残り 0 件</span></div>
+    </section>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="plan">今日の予定</button>
+      <button class="tab" data-tab="week">週間計画</button>
+      <button class="tab" data-tab="analysis">学習分析</button>
+    </nav>
+
+    <section id="weekView" class="hidden">
+      <div class="section-head"><h2>WEEKLY PLANNER</h2><button id="copyWeekBtn" class="outline">次週へコピー</button></div>
+      <p class="muted small">日付を選ぶと、その日の予定を編集・チェックできます。</p>
+      <div class="week-nav">
+        <button id="prevWeek" class="outline" aria-label="前の週">‹</button>
+        <strong id="weekLabel"></strong>
+        <button id="nextWeek" class="outline" aria-label="次の週">›</button>
+      </div>
+      <div id="weekGrid" class="week-grid"></div>
+      <div class="week-summary">
+        <div><span>週間予定</span><strong id="weekPlanned">0h 00m</strong></div>
+        <div><span>週間達成</span><strong id="weekDone">0h 00m</strong></div>
+        <div><span>達成率</span><strong id="weekRate">0%</strong></div>
+      </div>
+      <p class="hint">「次週へコピー」は、この週の予定を次の週に複製します。完了チェックは引き継ぎません。</p>
+    </section>
+
+    <section id="planView">
+      <div class="section-head"><h2>TODAY'S SCHEDULE</h2><button id="addBtn" class="outline">＋ 予定追加</button></div>
+      <form id="taskForm" class="form hidden">
+        <h3>新しい予定を登録</h3>
+        <div class="two">
+          <label>開始時刻<input id="start" type="time" value="19:00" required></label>
+          <label>終了時刻<input id="end" type="time" value="20:00" required></label>
+        </div>
+        <label>科目<select id="subject"><option>英語</option><option>数学</option><option>日本史</option><option>国語</option><option>共テ</option><option>その他</option></select></label>
+        <label>勉強内容<input id="taskName" maxlength="100" placeholder="例：数学 重要問題集 5問" required></label>
+        <div class="form-actions"><button class="primary" type="submit">スケジュールに追加</button><button class="quiet" type="button" id="cancelBtn">キャンセル</button></div>
+        <p class="hint">終了時刻は開始時刻より後に設定してください。</p>
+      </form>
+      <div class="filters">
+        <button class="filter active" data-filter="all">すべて</button>
+        <button class="filter" data-filter="todo">未完了</button>
+        <button class="filter" data-filter="done">完了</button>
+      </div>
+      <div id="taskList" class="task-list"></div>
+      <section class="goal">
+        <div class="section-head"><h2>DAILY GOAL</h2><strong><span id="goalValue">10</span>時間</strong></div>
+        <input id="goal" type="range" min="1" max="16" value="10">
+      </section>
+      <section class="memo"><h2>TODAY'S MEMO</h2><textarea id="memo" rows="3" placeholder="今日の注意点・明日への申し送り..."></textarea></section>
+    </section>
+
+    <section id="analysisView" class="hidden">
+      <h2>SUBJECT BREAKDOWN</h2><p class="muted small">チェック済みの予定時間を科目別に集計</p>
+      <div id="subjectStats" class="subject-stats"></div>
+      <div class="report">
+        <h2>DAILY REPORT</h2>
+        <div><span>予定した時間</span><strong id="reportPlanned">0h 00m</strong></div>
+        <div><span>達成した時間</span><strong id="reportDone">0h 00m</strong></div>
+        <div><span>未完了タスク</span><strong id="reportLeft">0件</strong></div>
+      </div>
+    </section>
+    <footer>STUDY. · BUILD YOUR OWN ROUTINE.</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
